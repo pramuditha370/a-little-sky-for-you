@@ -21,7 +21,8 @@ async function load(){
 $('reset').onclick = async () => {
   if (!confirm('Progress okkoma makanna da?')) return;
   const r = await fetch(DB_URL + '/progress.json?auth=' + token, {method:'DELETE'});
-  if (r.ok) load(); else $('msg').textContent = 'Reset karanna bari una. Rules check karanna.';
+  if (r.ok){ await load(); alert('Reset una!'); }
+  else alert('Reset karanna bari una (' + r.status + '): ' + await r.text());
 };
 $('go').onclick = async () => {
   const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + API_KEY, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:$('email').value, password:$('pass').value, returnSecureToken:true})});
