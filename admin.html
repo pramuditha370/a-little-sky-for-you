@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title>
+<style>body{font-family:system-ui;background:#15081f;color:#fff;max-width:360px;margin:40px auto;padding:0 16px}input,button{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:0;font-size:1rem}button{background:#e8486c;color:#fff}li{list-style:none;background:#ffffff14;padding:12px;margin:8px 0;border-radius:10px}ul{padding:0}</style></head><body>
+<h2>Gift progress 🌙</h2>
+<div id="login"><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button id="go">Log in</button></div>
+<p id="msg"></p><ul id="list"></ul>
+<script>
+const API_KEY = "AIzaSyCx6HpPhxwBvu2dhanoS7bn6ya6LU5eqFg";  // Firebase Web API Key
+const DB_URL = "https://realtime-database01-6b2ec-default-rtdb.asia-southeast1.firebasedatabase.app";
+const steps = {opened:'Page eka open kara', skipped:'Story eka SKIP kara', story:'Story eken passe gift ekata giya', gift:'Gift box eka open kara', accepted:'Gift eka ACCEPT kara'};
+const $ = id => document.getElementById(id);
+let token;
+async function load(){
+  const r = await fetch(DB_URL + '/progress.json?auth=' + token);
+  if (!r.ok){ $('msg').textContent = 'Read karanna bari una. Ayemath log in wenna.'; return; }
+  const d = await r.json() || {};
+  $('list').innerHTML = Object.entries(steps).map(([k, n]) => '<li>' + (k === 'skipped' && !d[k] ? (d.story ? '✅ Story eka skip kare na' : '⏳ Skip karala na') : (d[k] ? '✅ ' : '⏳ ') + n) + (d[k] ? '<br><small>' + new Date(d[k]).toLocaleString() + '</small>' : '') + '</li>').join('');
+  $('msg').textContent = '';
+}
+$('go').onclick = async () => {
+  const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + API_KEY, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:$('email').value, password:$('pass').value, returnSecureToken:true})});
+  if (!r.ok){ $('msg').textContent = 'Email ho password waradi.'; return; }
+  token = (await r.json()).idToken;
+  $('login').hidden = true; load(); setInterval(load, 5000);
+};
+</script></body></html>
