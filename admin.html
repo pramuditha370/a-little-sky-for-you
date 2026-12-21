@@ -15,8 +15,8 @@ async function load(){
   const r = await fetch(DB_URL + '/progress.json?auth=' + token);
   if (!r.ok){ $('msg').textContent = 'Read karanna bari una. Ayemath log in wenna.'; return; }
   const d = await r.json() || {};
-  $('list').innerHTML = Object.entries(steps).map(([k, n]) => '<li>' + (k === 'skipped' && !d[k] ? (d.story ? '✅ Story eka skip kare na' : '⏳ Skip karala na') : (d[k] ? '✅ ' : '⏳ ') + n) + (d[k] ? '<br><small>' + new Date(d[k]).toLocaleString() + '</small>' : '') + '</li>').join('');
-  $('msg').textContent = '';
+  $('list').innerHTML = Object.entries(steps).filter(([k]) => d[k]).map(([k, n]) => '<li>' + (k === 'skipped' && !d[k] ? (d.story ? '✅ Story eka skip kare na' : '⏳ Skip karala na') : (d[k] ? '✅ ' : '⏳ ') + n) + (d[k] ? '<br><small>' + new Date(d[k]).toLocaleString() + '</small>' : '') + '</li>').join('');
+  $('msg').textContent = Object.keys(d).length ? '' : 'Thama mukuth karala na.';
 }
 $('reset').onclick = async () => {
   if (!confirm('Progress okkoma makanna da?')) return;
