@@ -69,6 +69,7 @@ button:focus-visible{outline:3px solid #ffe9b8;outline-offset:4px}
 
 <section class="scene on" id="start">
   <p id="hello">Someone made a little sky for you <svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 20S3 14.500 3 8.500A4.5 4.5 0 0 1 12 6a4.500 4.500 0 0 1 9 2.500C21 14.500 12 20 12 20z"/></svg></p>
+  <p id="sub">A small corner in the universe...<br>just for you.</p>
   <p id="phones">Use headphones for a better experience</p>
   <button id="open">Open</button>
 </section>
@@ -101,7 +102,7 @@ button:focus-visible{outline:3px solid #ffe9b8;outline-offset:4px}
   <div class="letter">
     <svg class="ic" viewBox="0 0 100 100"><path fill="#ffd52e" d="M55 4A46 46 0 1 0 96 66A37 37 0 0 1 55 4Z"/></svg>
     <h1>Thank you.</h1><hr>
-    <p>For letting me be a small part<br>of your special day.<br>It’s coming your way.</p><hr>
+    <p>For letting me be a small part<br>of your special day.<br>Your answer has reached me.<br>It’s coming your way.</p><hr>
     <p>Happy Birthday, my little Moon.</p>
   </div>
 </section>
@@ -223,6 +224,15 @@ function draw(t){
   requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
+</script>
+<script>
+const DB_URL = "https://realtime-database01-6b2ec-default-rtdb.asia-southeast1.firebasedatabase.app";
+function track(step){
+  if (!DB_URL || location.search.includes('test')) return;
+  fetch(DB_URL + '/progress/' + step + '.json', {method:'PUT', body:'{".sv":"timestamp"}', keepalive:true}).catch(() => {});
+}
+for (const [id, step] of [['open','opened'],['skip','skipped'],['toGift','story'],['gift','gift'],['accept','accepted']])
+  document.getElementById(id).addEventListener('click', () => track(step));
 </script>
 <style id="v2">
 .bank{position:fixed;left:0;bottom:0;width:calc(100% + 1300px);background-size:1300px 100%;background-repeat:repeat-x;pointer-events:none;will-change:transform;animation:roll linear infinite}
