@@ -285,7 +285,7 @@ function tone(f, delay, len, level){
 const chimes = () => [1568,2093,1760,2637,2349,1319,2093,1760,2794,1568].forEach((f,k) => {
   tone(f, k*.42 + Math.random()*.12, 3.2, .03); tone(f*2.76, k*.42, 1, .006);
 });
-const harp = () => [523,659,784,988,1047,1319,1568,2093].forEach((f,k) => tone(f, k*.11, 2.2, .04));
+const harp = () => { tone(523,0,4,.04); tone(784,.5,4,.03); tone(1047,1,4,.025); };
 document.addEventListener('click', e => { if (e.target.closest('button')){ tone(880,0,.15,.0012); tone(1320,.05,.18,.0007); } });
 
 function petals(n){
